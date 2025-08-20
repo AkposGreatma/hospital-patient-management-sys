@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital Patient Management System</title>
+  <link rel="stylesheet" href="css/homepage.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <script src="js/script.js" defer></script>
+  <script src="js/testimonial.js" defer></script>
+  <script src="js/modalpop.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="js/aos.js" defer></script>
+  <script src="js/scroll.js" defer></script>
+  <script src="js/hbtoggle.js" defer></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/loading.css" />
+</head>
+<body>
+
+<!-- Page Loader -->
+<div class="page-loader" id="pageLoader">
+  <img src="images/unidel-logo-removebg.png" alt="Loading..." class="loader-logo" />
+</div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="logo">
+    <!-- Hamburger for Mobile -->
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <img src="images/unidel-logo.png" alt="UNIDEL Logo" />
+    <span>PatientCare<span style="color: purple;">MS</span></span>
+  </div>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li class="dropdown">
+      <a href="#" id="accountToggle">Account <span class="caret">▼</span></a>
+      <ul class="dropdown-menu">
+        <li><a href="/signup">Sign Up</a></li>
+        <li><a href="/login">Login</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+<!-- Hero Section -->
+  <section class="hero-section" id="home">
+    <div class="hero-content">
+        <h1 class="fade-in">Welcome to <span style="color: #b39ddb;">University of Delta Medical Centre</span></h1>
+        <p class="fade-in delay-1">
+            At the University of Delta Medical Centre, we believe healthcare should be accessible, efficient, and patient-focused.
+            Our PatientCare Management System is a comprehensive digital solution designed to simplify your hospital experience.
+            From booking appointments and accessing personal medical records to securely communicating with doctors, everything you
+            need is now at your fingertips.
+        </p>
+  <a href="/signup" class="cta-btn fade-in delay-2">Get Started</a>
+    </div>
+  </section>
+
+<!-- About Us Section -->
+<section class="about-section" id="about">
+  <div class="about-container">
+    <div class="about-text">
+      <h2 class="about-texts">About Us</h2>
+      <p>
+       The University of Delta Medical Centre is dedicated to promoting and safeguarding the health and well-being of all students within the university community. 
+       Our healthcare services are structured to ensure prompt medical attention, accurate diagnosis, 
+       and effective treatment for a variety of health conditions affecting students.
+      </p>
+      <br>
+      <a href="#" class="see-more-btn">See More</a>
+    </div>
+    <div class="about-image">
+      <img src="images/about-hospital.jpg" alt="About Hospital" />
+    </div>
+  </div>
+</section>
+
+<!-- Services section -->
+<section class="services" id="services">
+  <h3>Our Services</h3>
+
+<div class="service-scroll-wrapper">
+  <div id="serviceScroll" class="service-scroll-container">
+    <div class="scroll-arrow left" aria-label="Scroll left" role="button" tabindex="0">
+      <i class="fas fa-chevron-left"></i>
+    </div>
+
+    <div class="service-card" data-aos="fade-up" data-aos-delay="100" onclick="openModal('registrationModal')">
+      <i class="fas fa-user-plus"></i>
+      <h4>Patient Registration</h4>
+      <p>Register patients quickly and securely, digitizing forms to speed up onboarding and reduce wait times. Streamlined data entry ensures minimal errors and seamless integration into hospital systems.</p>
+    </div>
+
+    <div class="service-card" data-aos="fade-up" data-aos-delay="150" onclick="openModal('appointmentsModal')">
+      <i class="fas fa-calendar-check"></i>
+      <h4>Appointment Booking</h4>
+      <p>Patients can conveniently book and manage appointments online with automated reminders and real-time availability. This reduces missed appointments and improves scheduling efficiency.</p>
+    </div>
+
+    <div class="service-card" data-aos="fade-up" data-aos-delay="200" onclick="openModal('recordsModal')">
+      <i class="fas fa-file-medical-alt"></i>
+      <h4>Medical Records</h4>
+      <p>Digitally manage patient records, including past diagnoses, lab results, imaging, and prescriptions. This supports fast and accurate care decisions while ensuring confidentiality and easy access.</p>
+    </div>
+
+    <div class="service-card" data-aos="fade-up" data-aos-delay="250" onclick="openModal('messagingModal')">
+      <i class="fas fa-comment-medical"></i>
+      <h4>Secure Messaging</h4>
+      <p>Enable encrypted communication between patients and healthcare professionals. This promotes quick follow-ups, clarification of treatment plans, and enhanced doctor-patient engagement.</p>
+    </div>
+
+    <div class="service-card" data-aos="fade-up" data-aos-delay="300" onclick="openModal('prescriptionModal')">
+      <i class="fas fa-pills"></i>
+      <h4>Prescription Access</h4>
+      <p>Allow patients to view, manage, and request prescription refills online. Real-time updates and alerts reduce delays and support adherence to treatment protocols.</p>
+    </div>
+
+    <div class="scroll-arrow right" aria-label="Scroll right" role="button" tabindex="0">
+      <i class="fas fa-chevron-right"></i>
+    </div>
+  </div>
+</div>
+
+  <div class="see-more">
+    <button class="see-more-btn">See All Services</button>
+  </div>
+</section>
+
+
+<!-- Call to Action -->
+<section class="cta">
+  <h3>Ready to get started?</h3>
+  <a href="/signup" class="btn cta-btn">Create an Account</a>
+</section> 
+
+
+<!-- Testimonial Carousel Section-->
+<section class="testimonial-section">
+  <h3>What People Are Saying</h3>
+  <p class="subheading">Real stories from real users of the system</p>
+
+  <div class="testimonial-carousel-wrapper">
+    <div class="testimonial-carousel">
+
+      <!-- Testimonial Item 1-->
+      <div class="testimonial-item">
+        <div class="testimonial-img-container">
+          <img src="path-to image0.jpg" alt="Dr. Chioma Nwosu" class="testimonial-img">
+        </div>
+        <div class="testimonial-content">
+          <p>"Before this system, retrieving a patient's history was a nightmare. Now, everything is a click away — accurate and organized."</p>
+          <h4>Dr. Chioma Nwosu</h4>
+          <span class="testimonial-role">Doctor</span>
+        </div>
+      </div>
+      
+      <!-- Testimonial Item 2-->
+      <div class="testimonial-item">
+        <div class="testimonial-img-container">
+          <img src="path-to image1.jpg" alt="Emeka Okonkwo" class="testimonial-img">
+        </div>
+        <div class="testimonial-content">
+          <p>"I no longer wait for hours. Once I book online, my appointment is confirmed and I get treated on time. This system is a lifesaver!"</p>
+          <h4>Emeka Okonkwo</h4>
+          <span class="testimonial-role">Patient</span>
+        </div>
+      </div>
+
+      <!-- Testimonial Item 3-->
+      <div class="testimonial-item">
+        <div class="testimonial-img-container">
+          <img src="path-to image2.jpg" alt="Mrs. Esther Akpan" class="testimonial-img">
+        </div>
+        <div class="testimonial-content">
+          <p>"Billing used to be full of errors and delays. This platform has made it seamless for both patients and the finance department."</p>
+          <h4>Mrs. Esther Akpan</h4>
+          <span class="testimonial-role">Staff</span>
+        </div>
+      </div>
+
+      <!-- Testimonial Item 4-->
+      <div class="testimonial-item">
+        <div class="testimonial-img-container">
+          <img src="path-to image3.jpg" alt="Adaeze Obi" class="testimonial-img">
+        </div>
+        <div class="testimonial-content">
+          <p>"With access to complete medical records, my prescriptions are now accurate. I feel safer knowing my data is secure."</p>
+          <h4>Adaeze Obi</h4>
+          <span class="testimonial-role">Patient</span>
+        </div>
+      </div>
+
+      <!-- Testimonial Item 5-->
+      <div class="testimonial-item">
+        <div class="testimonial-img-container">
+          <img src="path-to image4.jpg" alt="Sarah Johnson" class="testimonial-img">
+        </div>
+        <div class="testimonial-content">
+          <p>"This system saved me hours of waiting. Everything is faster and more organized now!"</p>
+          <h4>Sarah Johnson</h4>
+          <span class="testimonial-role">Patient</span>
+        </div> 
+      </div>
+
+    </div>
+  </div>     
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-section contact">
+      <h4 id="contact">Contact Us</h4>
+      <p><i class="fas fa-phone"></i><span>+234 800 123 4567</span></p>
+      <p><i class="fas fa-envelope"></i><span>info@unidelmedicalcentre.com</span></p>
+      <p><i class="fas fa-map-marker-alt"></i><span>P.M.B 2090, Agbor, Delta State, Nigeria</span></p>
+    </div>
+
+
+    <div class="footer-section quick-links">
+      <li><a href="/staffLogin" class="staff-link">Staff Login</a></li>
+
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="account.html">Account</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section services">
+      <h4>Services</h4>
+      <ul>
+        <li>Patient Management</li>
+        <li>Medical Records</li>
+        <li>Appointment Scheduling</li>
+        <li>Billing & Administration</li>
+      </ul>
+    </div>
+
+    <div class="footer-section social-media">
+      <h4>Follow Us</h4>
+      <div class="social-icons">
+        <a href="https://facebook.com/udhospital" target="_blank" aria-label="Facebook" class="social-link"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://x.com/udhospital" target="_blank" aria-label="X (formerly Twitter)" class="social-link"><i class="fab fa-x-twitter"></i></a>
+        <a href="https://instagram.com/udhospital" target="_blank" aria-label="Instagram" class="social-link"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2025 University of Delta Hospital System. All rights reserved.</p>
+  </div>
+</footer>
+
+
+<!-- Modals -->
+<div id="registrationModal" class="modal-overlay">
+  <div class="modal-content">
+    <span class="close-button" onclick="closeModal('registrationModal')">&times;</span>
+    <h3>Patient Registration</h3>
+    <p>Our patient registration module empowers healthcare workers to onboard patients seamlessly. Through a digital workflow, administrative staff can enter patient demographics, verify identification, and assign medical record numbers instantly. This solution eliminates time-consuming paperwork and integrates directly with medical databases to minimize duplication and clerical errors, ultimately boosting hospital efficiency and enhancing patient satisfaction.</p>
+  </div>
+</div>
+
+<div id="appointmentsModal" class="modal-overlay">
+  <div class="modal-content">
+    <span class="close-button" onclick="closeModal('appointmentsModal')">&times;</span>
+    <h3>Appointment Booking</h3>
+    <p>The appointment booking system provides a user-friendly platform for patients to schedule visits with specialists, general practitioners, and diagnostic centers. Availability is shown in real-time, and confirmation is sent via SMS or email. The system supports rebooking, cancellations, and follow-up scheduling. Automated reminders reduce no-shows, ensuring better time management for clinicians and improved service delivery.</p>
+  </div>
+</div>
+
+<div id="recordsModal" class="modal-overlay">
+  <div class="modal-content">
+    <span class="close-button" onclick="closeModal('recordsModal')">&times;</span>
+    <h3>Medical Records</h3>
+    <p>This secure system provides 24/7 access to patient records for both staff and patients. Doctors can easily retrieve lab results, radiology reports, previous consultations, and medication histories to make informed decisions. Records are updated in real-time and protected with role-based access, ensuring confidentiality. Patients also benefit from being able to track their medical journey for personal monitoring and peace of mind.</p>
+  </div>
+</div>
+
+<div id="messagingModal" class="modal-overlay">
+  <div class="modal-content">
+    <span class="close-button" onclick="closeModal('messagingModal')">&times;</span>
+    <h3>Secure Messaging</h3>
+    <p>Patients and providers can engage in direct, private communication via our encrypted messaging feature. Designed for non-emergency inquiries, this channel facilitates rapid response to patient concerns, prescription clarifications, test results updates, and general support. The platform complies with global health data regulations, making it safe and reliable for daily interaction.</p>
+  </div>
+</div>
+
+<div id="prescriptionModal" class="modal-overlay">
+  <div class="modal-content">
+    <span class="close-button" onclick="closeModal('prescriptionModal')">&times;</span>
+    <h3>Prescription Access</h3>
+    <p>The prescription management feature allows for instant viewing of current and past prescriptions, detailed dosage instructions, refill dates, and drug interactions. Automated alerts remind patients when to take medications or request refills. This not only improves medication adherence but also decreases pharmacy-related delays and patient anxiety regarding ongoing treatments.</p>
+  </div>
+</div>
+
+<div id="billingModal" class="modal-overlay">
+  <div class="modal-content">
+    <span class="close-button" onclick="closeModal('billingModal')">&times;</span>
+    <h3>Billing & Payments</h3>
+    <p>The billing system is designed to offer full transparency with digital invoices, itemized service listings, and real-time payment status. Patients can access their billing dashboard, apply discounts or insurance coverages, and make secure transactions through integrated payment gateways. The platform supports receipts and generates financial reports to assist in budgeting and reimbursements.</p>
+  </div>
+</div>
+
+<!-- Scroll to Top Button -->
+<button id="scrollToTopBtn" title="Go to top">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script src="js/loading.js "></script>
+</body>
+</html>

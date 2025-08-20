@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="css/adminDashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/loading.css" />
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader">
+    <img src="images/unidel-logo-removebg.png" alt="Loading..." class="loader-logo" />
+  </div>
+
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="adminSidebar">
+      <div class="logo-container">
+        <div class="school-logo-wrapper">
+          <img src="images/unidel-logo.png" alt="UNIDEL Logo" class="school-logo" />
+        </div>
+      </div>
+      <nav>
+        <a href="staffSignup.html"><i class="fas fa-user-plus"></i> Register Staff</a>
+        <a href="#"><i class="fas fa-users"></i> View Staff</a>
+        <a href="#"><i class="fas fa-user-injured"></i> View Patients</a>
+        <a href="#"><i class="fas fa-cogs"></i> Settings</a>
+        <a href="index.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="adminMain">
+      <div class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+          <h1 class="dashboard-heading">Welcome, Admin</h1>
+        </div>
+      </div>
+
+      <div class="overview-cards">
+        <div class="card">
+          <h3>Register Staff</h3>
+          <p>Add new hospital staff members</p>
+          <a href="/staffSignup" class="btn-link">Go</a>
+        </div>
+        <div class="card">
+          <h3>View Staff</h3>
+          <p>See all registered staff</p>
+          <a href="#" class="btn-link">View</a>
+        </div>
+        <div class="card">
+          <h3>Patient Records</h3>
+          <p>Review patient information</p>
+          <a href="#" class="btn-link">View</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+<script src="js/adminDashboard.js"></script>
+<script src="js/loading.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Patients Hub</title>
+  <link rel="stylesheet" href="css/doctorPatients.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/loading.css" />
+</head>
+<body>
+
+<!-- Page Loader -->
+<div class="page-loader" id="pageLoader">
+  <img src="images/unidel-logo-removebg.png" alt="Loading..." class="loader-logo" />
+</div>
+
+<div class="dashboard-container">
+  <!-- Sidebar -->
+  <aside class="sidebar active" id="sidebar">
+    <div class="logo-container">
+      <div class="school-logo-wrapper">
+        <img src="images/unidel-logo.png" alt="Logo" class="school-logo" />
+      </div>
+    </div>
+    <ul class="nav-list">
+      <li><a href="doctorDashboard.html"><i class="fas fa-home"></i>Dashboard</a></li>
+      <li><a href="doctorAppointments.html"><i class="fas fa-calendar-check"></i>Appointments</a></li>
+      <li><a href="doctorPatients.html" class="active"><i class="fas fa-user-injured"></i>Patients</a></li>
+      <li><a href="doctorMessages.html"><i class="fas fa-envelope"></i>Messages</a></li>
+      <li><a href="#"><i class="fas fa-cog"></i>Settings</a></li>
+      <li><a href="index.html"><i class="fas fa-sign-out-alt"></i>Logout</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+    <button id="menuToggle" class="menu-toggle"><i class="fas fa-bars"></i></button>
+    <header>
+      <h1>Patients Hub</h1>
+      <p>Manage all patients, view history, and access medical records.</p>
+    </header>
+
+  <!-- Search & Add Section -->
+  <section class="patients-list-section">
+    <div class="search-bar">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search patients by name or contact..." />
+        <button id="searchBtn"><i class="fas fa-search"></i></button>
+      </div>
+      <button id="addPatientBtn" class="add-patient-btn">+ Add Patient</button>
+    </div>
+
+    <div id="patientsList" class="patients-list">
+      <!-- JS will render patient cards here -->
+    </div>
+  </section>
+
+  </main>
+
+  <!-- Patient Detail Slide Panel -->
+  <div class="panel-overlay hidden" id="panelOverlay"></div>
+  <section class="patient-details-panel hidden" id="patientDetailsPanel">
+    <div class="panel-header">
+      <h2 id="panelPatientName">Patient Details</h2>
+      <button id="closePanelBtn"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="panel-body" id="panelContent">
+      <!-- Filled via JS -->
+    </div>
+  </section>
+</div>
+
+<!-- Add Patient Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" id="closeModalBtn" aria-label="Close Modal">
+      <i class="fas fa-times"></i>
+    </button>
+    <h2>Add New Patient</h2>
+    <form id="addPatientForm">
+      <label for="newName">Full Name:</label>
+      <input type="text" id="newName" required />
+
+      <label for="newAge">Age:</label>
+      <input type="number" id="newAge" required />
+
+      <label for="newGender">Gender:</label>
+      <select id="newGender" required>
+        <option value="">Select</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+      </select>
+
+      <label for="newContact">Contact:</label>
+      <input type="text" id="newContact" required />
+
+      <button type="submit">Save</button>
+      <button type="button" id="cancelAdd">Cancel</button>
+    </form>
+  </div>
+</div>
+
+<!-- Add Entry Modal -->
+<div class="modal-overlay" id="addEntryOverlay">
+  <div class="modal">
+    <button class="modal-close" id="closeEntryModal"><i class="fas fa-times"></i></button>
+    <h2 id="entryModalTitle">Add New</h2>
+    <form id="entryForm">
+      <label for="entryInput" id="entryLabel">Enter value:</label>
+      <input type="text" id="entryInput" required />
+      <button type="submit">Save</button>
+      <button type="button" id="cancelEntryBtn">Cancel</button>
+    </form>
+  </div>
+</div>
+
+
+<script src="js/doctorPatients.js"></script>
+<script src="js/loading.js"></script>
+</body>
+</html>

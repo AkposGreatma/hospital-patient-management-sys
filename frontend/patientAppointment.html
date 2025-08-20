@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Appointments</title>
+  <link rel="stylesheet" href="css/patientAppointment.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/loading.css" />
+</head>
+<body>
+
+    <!-- Page Loader -->
+    <div class="page-loader" id="pageLoader">
+        <img src="images/unidel-logo-removebg.png" alt="Loading..." class="loader-logo" />
+    </div> 
+
+  <div class="dashboard-container">
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="school-logo-wrapper">
+          <img src="images/unidel-logo.png" alt="Logo" class="school-logo">
+        </div>
+      </div>
+      <nav>
+        <a href="patientDashboard.html"><i class="fas fa-home"></i>Dashboard</a>
+        <a href="patientAppointment.html" class="active"><i class="fas fa-calendar-check"></i>Appointments</a>
+        <a href="#"><i class="fas fa-file-medical-alt"></i>Medical Records</a>
+        <a href="#"><i class="fas fa-prescription-bottle-alt"></i>Prescriptions</a>
+        <a href="#"><i class="fas fa-user-md"></i>My Doctor</a>
+        <a href="#"><i class="fas fa-cog"></i>Settings</a>
+        <a href="index.html"><i class="fas fa-sign-out-alt"></i>Logout</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <!-- TOGGLE button above the H1 for mobile -->
+      <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="dashboard-heading">Your Appointments</h1>
+        </div>
+      </header>
+
+      <div class="overview-cards">
+        <div class="card">
+          <h3>Upcoming</h3><p id="upcomingCount">0</p>
+        </div>
+        <div class="card">
+          <h3>Past</h3><p id="pastCount">0</p>
+        </div>
+      </div>
+
+      <!-- BOOK APPOINTMENT FORM -->
+      <section class="book-appointment-section">
+        <h2>Book an Appointment</h2>
+        <form id="appointmentForm" class="appointment-form">
+            <div class="form-group">
+            <label for="doctor">Select Doctor</label>
+            <select id="doctor" required>
+                <option value="">-- Choose a Doctor --</option>
+                <option value="Dr. John Doe">Dr. John Doe</option>
+                <option value="Dr. Jane Smith">Dr. Jane Smith</option>
+            </select>
+            </div>
+
+            <div class="form-group">
+                <label for="reason">Reason / Concern</label>
+                <input type="text" id="reason" placeholder="Describe your issue..." required />
+            </div>
+
+            <div class="form-group">
+                <label for="date">Preferred Date</label>
+                <input type="date" id="date" required />
+            </div>
+
+            <div class="form-group">
+                <label for="time">Preferred Time</label>
+                <input type="time" id="time" required />
+            </div>
+
+            <button type="submit" class="action-btn">Book Appointment</button>
+        </form>
+      </section>
+
+
+      <section class="section appointments-section">
+        <h2>Appointment Schedule</h2>
+        <table class="appointments-table">
+          <thead>
+            <tr><th>Date</th><th>Time</th><th>Doctor</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="appointmentsBody">
+            <!-- JS will populate rows -->
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+<script src="js/patientAppointment.js"></script>
+<script src="js/loading.js"></script>
+</body>
+</html>

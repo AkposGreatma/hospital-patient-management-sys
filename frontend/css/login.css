@@ -1,0 +1,155 @@
+ /* === CSS Reset & Basic Styles === */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background: linear-gradient(to bottom right, #f6f4ff, #eae2ff);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    /* Container */
+    .login-section {
+      background: white;
+      padding: 2.5rem 3rem;
+      border-radius: 1.2rem;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 8px 24px rgba(128, 0, 128, 0.2);
+      border: 1px solid #ececec;
+      position: relative;
+    }
+
+    /* Logo */
+    .logo-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 0.8rem;
+    }
+    .logo-container img {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+      border-radius: 50%;
+      box-shadow: 0 2px 6px rgba(122, 60, 219, 0.15);
+    }
+
+    /* Header */
+    .login-section h2 {
+      text-align: center;
+      color: #5a2c82;
+      margin-bottom: 1.8rem;
+    }
+
+    /* Form */
+    form.login-form .form-group {
+      margin-bottom: 1.3rem;
+      position: relative;
+    }
+    form.login-form label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #333;
+    }
+    form.login-form input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      padding-right: 2.8rem; /* space for eye toggle */
+      border: 1px solid #ccc;
+      border-radius: 0.6rem;
+      background-color: #f9f9f9;
+      transition: border-color 0.3s ease;
+      font-size: 1rem;
+    }
+    form.login-form input:focus {
+      border-color: #a56eff;
+      outline: none;
+    }
+
+    /* Password toggle */
+    .password-wrapper {
+      position: relative;
+    }
+    .toggle-password {
+      position: absolute;
+      right: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      width: 24px;
+      height: 24px;
+      color: #7a3cdb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .toggle-password svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+    }
+
+    /* Error messages */
+    .error-message {
+      color: red;
+      font-size: 0.85rem;
+      margin-top: 4px;
+      opacity: 1;
+    }
+
+    /* Submit button */
+    .submit-btn {
+      background: linear-gradient(135deg, #a56eff, #7a3cdb);
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 0.9rem;
+      font-size: 1rem;
+      border-radius: 0.6rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      margin-top: 1rem;
+    }
+    .submit-btn:hover {
+      background: linear-gradient(135deg, #8b4de8, #652abf);
+    }
+
+    /* Forgot password link */
+    .forgot-password {
+      text-align: right;
+      margin-bottom: 1rem;
+    }
+    .forgot-password a {
+      color: #7a3cdb;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .forgot-password a:hover {
+      text-decoration: underline;
+    }
+
+    /* Signup redirect */
+    .signup-redirect {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+    }
+    .signup-redirect a {
+      color: #7a3cdb;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .signup-redirect a:hover {
+      text-decoration: underline;
+    }

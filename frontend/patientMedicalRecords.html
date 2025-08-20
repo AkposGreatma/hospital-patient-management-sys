@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Medical Records</title>
+  <link rel="stylesheet" href="css/patientMedicalRecords.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/loading.css" />
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader">
+    <img src="images/unidel-logo-removebg.png" alt="Loading..." class="loader-logo" />
+  </div>
+
+  <div class="dashboard-container">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="logo-container">
+        <div class="school-logo-wrapper">
+          <img src="images/unidel-logo.png" alt="Logo" class="school-logo" />
+        </div>
+      </div>
+      <ul class="nav-list">
+        <li><a href="patientDashboard.html"><i class="fas fa-home"></i>Dashboard</a></li>
+        <li><a href="patientAppointment.html"><i class="fas fa-calendar-check"></i>Appointments</a></li>
+        <li><a href="patientMedicalRecords.html" class="active"><i class="fas fa-file-medical-alt"></i>Medical Records</a></li>
+        <li><a href="#"><i class="fas fa-prescription-bottle-alt"></i>Prescriptions</a></li>
+        <li><a href="#"><i class="fas fa-user-md"></i>My Doctor</a></li>
+        <li><a href="#"><i class="fas fa-cog"></i>Settings</a></li>
+        <li><a href="index.html"><i class="fas fa-sign-out-alt"></i>Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+      <button class="sidebar-toggle-btn" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+
+      <div class="header">
+        <h1>Medical Records</h1>
+        <p>All your past medical history and reports in one place.</p>
+      </div>
+
+      <section class="records-section">
+        <div id="recordsContainer" class="records-container">
+          <!-- JS will populate here -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/patientMedicalRecords.js"></script>
+  <script src="js/loading.js"></script>
+</body>
+</html>

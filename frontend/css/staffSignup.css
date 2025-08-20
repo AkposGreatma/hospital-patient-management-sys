@@ -1,0 +1,156 @@
+/* Reset basic elements */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Logo */
+.logo-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+
+.logo-container img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(122, 60, 219, 0.15);
+}
+
+
+/* Background setup */
+body {
+  background: linear-gradient(to bottom right, #f6f4ff, #eae2ff);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+/* Section styling */
+.signup-section {
+  background: white;
+  padding: 2.5rem 3rem;
+  border-radius: 1.2rem;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 8px 24px rgba(128, 0, 128, 0.2);
+  border: 1px solid #ececec;
+  position: relative;
+}
+
+/* Header */
+.signup-section h2 {
+  text-align: center;
+  color: #5a2c82;
+  margin-bottom: 1.8rem;
+}
+
+/* Form layout */
+.signup-form .form-group {
+  margin-bottom: 1.3rem;
+}
+
+.signup-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.signup-form input,
+.signup-form select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 0.6rem;
+  background-color: #f9f9f9;
+  transition: border-color 0.3s ease;
+}
+
+.signup-form input:focus,
+.signup-form select:focus {
+  border-color: #a56eff;
+  outline: none;
+}
+
+/* Error message */
+.error-message {
+  color: red;
+  font-size: 0.85rem;
+  margin-top: 4px;
+  transition: opacity 0.3s ease;
+  opacity: 1;
+}
+
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 2.5rem; /* space for the toggle button */
+}
+
+.toggle-password {
+  position: absolute;
+  right: 0.75rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #7a3cdb;
+}
+
+.eye-icon {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+
+
+/* Submit button */
+.submit-btn {
+  background: linear-gradient(135deg, #a56eff, #7a3cdb);
+  color: white;
+  border: none;
+  width: 100%;
+  padding: 0.9rem;
+  font-size: 1rem;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-top: 1rem;
+}
+
+.submit-btn:hover {
+  background: linear-gradient(135deg, #8b4de8, #652abf);
+}
+
+/* Login link */
+.login-redirect {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.login-redirect a {
+  color: #7a3cdb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.login-redirect a:hover {
+  text-decoration: underline;
+}

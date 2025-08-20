@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Patient Dashboard</title>
+  <link rel="stylesheet" href="css/patientDashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/loading.css" />
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader">
+    <img src="images/unidel-logo-removebg.png" alt="Loading..." class="loader-logo" />
+  </div>
+
+
+   <!-- Sidebar --> 
+  <aside class="sidebar" id="sidebar">
+    <div class="logo-container">
+      <div class="school-logo-wrapper">
+        <img src="images/unidel-logo.png" alt="School Logo" class="school-logo" />
+      </div>
+    </div>
+    
+    <ul class="nav-list">
+      <li><a href="patientDashboard.html" class="active"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="patientAppointment.html"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+      <li><a href="patientMedicalRecords.html"><i class="fas fa-file-medical-alt"></i> Medical Records</a></li>
+      <li><a href="#"><i class="fas fa-pills"></i> Prescriptions</a></li>
+      <li><a href="#"><i class="fas fa-user-md"></i> My Doctor</a></li>
+      <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+      <li><a href="#" id="logoutLink"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-content" id="mainContent">
+    <div class="top-content">
+      <button id="sidebarToggleBtn" class="sidebar-toggle-btn">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <div class="header">
+        <h1 id="welcomeText">Welcome, Patient</h1>
+        <p>Check your appointments, records, and connect with your doctor easily.</p>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Next Appointment</h3>
+        <p>Tuesday, June 4th - 10:00 AM</p>
+      </div>
+      <div class="card">
+        <h3>Prescription Status</h3>
+        <p>2 Active Medications</p>
+      </div>
+      <div class="card">
+        <h3>Assigned Doctor</h3>
+        <p>Dr. Tony Onyekachi</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chat Icon Button -->
+  <button id="chatToggleBtn" class="chat-icon">
+    <i class="fas fa-comments"></i>
+  </button>
+
+  <!-- Chat Box -->
+  <div id="chatBox" class="chat-box hidden">
+    <div class="chat-header">
+      <h4>Chat with a Doctor</h4>
+      <button id="chatCloseBtn" class="close-btn">&times;</button>
+    </div>
+    
+    <div id="chatMessages" class="chat-messages">
+      <!-- Example Doctor Message (Left-Aligned) -->
+      <div class="chat-message doctor">
+        <img src="images/doctor-avatar.jpg" alt="Doctor Avatar" class="avatar" />
+        <div>
+          <div class="chat-bubble">Hello! How are you feeling today?</div>
+          <small class="timestamp">9:10 AM</small>
+        </div>
+      </div>
+
+      <!-- Example Patient Message (Right-Aligned) -->
+      <div class="chat-message you">
+        <img src="images/patient-avatar.jpg" alt="Patient Avatar" class="avatar" />
+        <div>
+          <div class="chat-bubble">I'm feeling better, thank you!</div>
+          <small class="timestamp">9:12 AM</small>
+        </div>
+      </div>
+    </div>
+
+    <form id="chatForm" class="chat-form">
+      <input type="text" id="chatInput" placeholder="Type your message..." />
+      <button type="submit"><i class="fas fa-paper-plane"></i></button>
+    </form>
+  </div>
+
+  <script src="js/patientDashboard.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="backendjs/chat.js"></script>
+  <script src="js/loading.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - Hospital System</title>
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/loading.css" />
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader">
+    <img src="images/unidel-logo-removebg.png" alt="Loading..." class="loader-logo" />
+  </div>
+
+  <section class="login-section">
+  <div class="logo-container">
+    <img src="images/unidel-logo.png" alt="UNIDEL Logo" />
+  </div>
+  <h2>Welcome Back</h2>
+  <form class="login-form" id="loginForm" novalidate>
+    <div class="form-group">
+      <label for="matric-number">Matric Number</label>
+      <input type="text" id="matric" name="matric" placeholder="Enter your Matric Number" required />
+      <div class="error-message" aria-live="polite"></div>
+    </div>
+
+    <div class="form-group password-group">
+      <label for="password">Password</label>
+      <div class="password-wrapper">
+        <input type="password" id="password" name="password" placeholder="Enter your Password" required />
+        <button type="button" class="toggle-password" aria-label="Toggle password visibility" tabindex="-1">
+          <!-- Eye open icon -->
+          <svg class="eye-icon eye-open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <!-- Eye slash icon (hidden by default) -->
+          <svg class="eye-icon eye-slash" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.35 21.35 0 0 1 5.47-6.84"/>
+            <path d="M1 1l22 22"/>
+            <path d="M9.53 9.53a3 3 0 0 0 4.94 4.94"/>
+            <path d="M14.12 14.12A3 3 0 0 1 9.88 9.88"/>
+          </svg>
+        </button>
+      </div>
+      <div class="error-message" aria-live="polite"></div>
+    </div>
+
+    <div class="form-group forgot-password">
+      <a href="#">Forgot Password?</a>
+    </div>
+
+    <button type="submit" class="submit-btn">Login</button>
+    <p class="signup-redirect">Don't have an account? <a href="/signup">Create one</a></p>
+  </form>
+</section>
+
+<script src="js/login.js"></script>
+
+<script src="js/loading.js"></script>
+</body>
+</html>

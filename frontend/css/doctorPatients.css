@@ -1,0 +1,410 @@
+@import url('https://fonts.googleapis.com/css2?family=Segoe+UI&display=swap');
+
+:root {
+  --primary-color: #4b0082;
+  --light-purple: #e0c3fc;
+  --bg-gradient: linear-gradient(to right, #c8b6ff, #e0c3fc);
+  --white: #ffffff;
+  --text-dark: #333;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--bg-gradient);
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* Dashboard Layout */
+.dashboard-container {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  position: relative;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 230px;
+  background-color: var(--primary-color);
+  color: var(--white);
+  padding: 20px 15px;
+  height: 100%;
+  position: relative;
+  z-index: 1000;
+  transition: transform 0.3s ease;
+}
+
+.sidebar .school-logo-wrapper {
+  background-color: var(--white);
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 20px;
+}
+
+.sidebar .school-logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+.nav-list {
+  list-style: none;
+}
+
+.nav-list li {
+  margin-bottom: 15px;
+}
+
+.nav-list a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--white);
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 6px;
+  transition: background 0.3s;
+}
+
+.nav-list a.active,
+.nav-list a:hover {
+  background-color: var(--light-purple);
+  color: var(--primary-color);
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+  transition: margin-left 0.3s ease;
+  background: transparent;
+  position: relative;
+}
+
+.menu-toggle {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: var(--primary-color);
+  margin-bottom: 15px;
+  display: none;
+  cursor: pointer;
+}
+
+header h1 {
+  font-size: 26px;
+  color: var(--primary-color);
+}
+
+header p {
+  color: var(--text-dark);
+  margin-bottom: 25px;
+}
+
+/* Search Bar */
+.search-bar {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: var(--white);
+  border-radius: 30px;
+  padding: 5px 12px;
+  box-shadow: var(--shadow);
+  max-width: 400px;
+  width: 100%;
+}
+
+.search-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 12px 15px;
+  font-size: 15px;
+  border-radius: 30px;
+  background: transparent;
+}
+
+.search-box button {
+  border: none;
+  background: none;
+  font-size: 18px;
+  color: var(--primary-color);
+  padding: 8px;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background 0.2s ease;
+}
+
+.search-box button:hover {
+  background-color: #f0e5ff;
+}
+
+/* Patient Cards */
+.patients-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.patient-card {
+  background-color: var(--white);
+  border-left: 6px solid var(--primary-color);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.patient-card h3 {
+  color: var(--primary-color);
+  margin-bottom: 5px;
+}
+
+.patient-card p {
+  color: #555;
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+.patient-card button {
+  background-color: var(--primary-color);
+  color: var(--white);
+  padding: 8px 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.patient-card button:hover {
+  background-color: #350061;
+}
+
+/* Slide Panel */
+body.panel-open {
+  overflow: hidden;
+}
+
+.patient-details-panel {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 350px;
+  height: 100%;
+  background-color: var(--white);
+  border-left: 4px solid var(--primary-color);
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.1);
+  transition: right 0.3s ease;
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+.patient-details-panel.visible {
+  right: 0;
+}
+
+.panel-header {
+  background-color: var(--primary-color);
+  color: var(--white);
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.panel-body {
+  padding: 20px;
+}
+
+.panel-body p {
+  font-size: 14px;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.panel-section {
+  margin-bottom: 20px;
+}
+
+.panel-section button {
+  margin-top: 6px;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.panel-section button:hover {
+  background-color: #350061;
+}
+
+.panel-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3); /* subtle dark background */
+  z-index: 999; /* below the panel, above rest of UI */
+  display: none;
+}
+
+.panel-overlay.visible {
+  display: block;
+}
+
+/* Add Patient Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.3); /* darker translucent background */
+  backdrop-filter: blur(6px); /* this adds the blur */
+  -webkit-backdrop-filter: blur(6px); /* for Safari */
+  z-index: 2000;
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.modal-overlay.show {
+  display: flex;
+}
+
+.modal {
+  background: var(--white);
+  padding: 25px 20px;
+  border-radius: 10px;
+  width: 95%;
+  max-width: 400px;
+  box-shadow: var(--shadow);
+}
+
+.modal h2 {
+  margin-bottom: 15px;
+  color: var(--primary-color);
+}
+
+.modal label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.modal input,
+.modal select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.modal button {
+  padding: 10px 15px;
+  background: var(--primary-color);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.modal button:hover {
+  background-color: #350061;
+}
+
+#addEntryOverlay.show {
+  display: flex;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .sidebar {
+    position: absolute;
+    transform: translateX(-100%);
+    top: 0;
+    left: 0;
+    transition: transform 0.3s ease;
+  }
+
+  .sidebar.active {
+    transform: translateX(0);
+  }
+
+  .main-content.shifted {
+    transform: translateX(230px);
+  }
+}
+
+.add-patient-btn {
+  background-color: #4b0082;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 15px;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  transition: background 0.3s ease;
+}
+
+.add-patient-btn:hover {
+  background-color: #350061;
+}
+
+.search-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin: 25px 30px;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  flex: 1;
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  color: rgba(75, 0, 130, 0.4); /* faded purple */
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.modal-close:hover {
+  color: rgba(75, 0, 130, 0.9); /* darker purple on hover */
+  transform: scale(1.1);
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Doctor Dashboard</title>
+  <link rel="stylesheet" href="css/doctorDashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/loading.css" />
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader">
+    <img src="images/unidel-logo-removebg.png" alt="Loading..." class="loader-logo" />
+  </div>
+
+  <div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="logo-container">
+        <div class="school-logo-wrapper">
+          <img src="images/unidel-logo.png" alt="School Logo" class="school-logo" />
+        </div>
+      </div>
+
+
+      <nav>
+        <a href="#" class="active"><i class="fas fa-home"></i> Home</a>
+        <a href="doctorPatients.html"><i class="fas fa-user-injured"></i> Patients</a>
+        <a href="#"><i class="fas fa-calendar-check"></i> Appointments</a>
+        <a href="#" id="messagesLink" class="nav-icon">
+          <span class="icon-wrapper">
+            <i class="fas fa-envelope"></i>
+            <span id="msgBadge" class="badge">0</span>
+          </span>
+          <span class="label">Messages</span>
+        </a>
+        <a href="#"><i class="fas fa-cog"></i> Settings</a>
+        <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+
+    <!-- Toggle Button (visible only on small screens) -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle">
+          <i class="fas fa-bars"></i>
+        </button>
+        <h1 class="dashboard-heading">Loading...</h1>
+      </div>
+      <div class="profile">
+        <img src="https://i.pravatar.cc/40?img=12" alt="Profile" />
+      </div>
+    </header>
+
+      <!-- Overview Cards -->
+      <section class="overview-cards">
+        <div class="card">
+          <h3>Total Patients</h3>
+          <p>26</p>
+        </div>
+        <div class="card">
+          <h3>Today's Appointments</h3>
+          <p>4</p>
+        </div>
+        <div class="card">
+          <h3>New Messages</h3>
+          <p>3</p>
+        </div>
+      </section>
+
+      <!-- Dashboard Sections -->
+      <section class="dashboard-sections">
+        <div class="section appointments">
+          <h2>Upcoming Appointments</h2>
+          <ul>
+            <li><strong>John Emmanuel</strong> - 10:30 AM</li>
+            <li><strong>Sarah Nwabueke</strong> - 12:00 PM</li>
+            <li><strong>Michael Orji</strong> - 02:15 PM</li>
+          </ul>
+        </div>
+        <div class="section patients">
+          <h2>Recent Patients</h2>
+          <ul>
+            <li><strong>Ossai Ebube</strong> - Flu Checkup</li>
+            <li><strong>Rolland Oghenetejiri</strong> - Prescription Refill</li>
+            <li><strong>Mary Emeseh</strong> - Lab Result Review</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- APPOINTMENT REQUESTS PANEL -->
+      <section class="section appointments-panel">
+        <div class="appointments-header">
+          <h2>Appointment Requests</h2>
+        </div>
+        <div id="doctorAppointmentsList" class="appointments-list">
+          <!-- JS will populate here -->
+        </div>
+      </section>
+
+      <!-- Messages Panel -->
+      <section id="doctorMessagesPanel" class="messages-panel hidden">
+        <div class="messages-header">
+          <h3>Patient Messages</h3>
+          <button id="clearMessagesBtn" class="clear-btn">Clear</button>
+        </div>
+
+        <div id="doctorMessageList" class="message-list">
+          <!-- Chat messages injected via JS -->
+        </div>
+
+        <form id="doctorReplyForm" class="chat-form">
+          <input type="text" id="doctorReplyInput" placeholder="Type your message..." />
+          <button type="submit"><i class="fas fa-paper-plane"></i></button>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="js/doctorDashboard.js"></script>
+  <script src="js/loading.js"></script>
+</body>
+</html>

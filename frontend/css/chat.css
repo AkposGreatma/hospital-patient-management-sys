@@ -1,0 +1,46 @@
+/* === Shared Chat Styles === */
+.message-card {
+  background: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+.message-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.message-meta {
+  font-size: 12px;
+  color: #666;
+  margin-top: 6px;
+}
+
+.reply-message {
+  background-color: #f1f1ff;
+  border-left: 3px solid #7c3aed;
+  padding: 8px;
+  margin-top: 6px;
+  font-style: italic;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #333;
+}
+
+.message-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  margin-right: 10px;
+  object-fit: cover;
+}
+
+.chat-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}

@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Segoe+UI&display=swap');
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to right, #c8b6ff, #e0c3fc);
+  margin: 0;
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.dashboard-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 230px;
+  background-color: #4b0082;
+  color: white;
+  height: 100vh;
+  padding: 20px 15px;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-toggle-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: #4b0082;
+  font-size: 24px;
+  margin-bottom: 15px;
+  cursor: pointer;
+  padding: 10px;
+}
+
+.logo-container {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.school-logo-wrapper {
+  background-color: #ffffff;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.school-logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+}
+
+.nav-list li {
+  margin-bottom: 15px;
+}
+
+.nav-list a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #fff;
+  padding: 10px;
+  border-radius: 5px;
+  transition: background 0.3s;
+}
+
+.nav-list a.active,
+.nav-list a:hover {
+  background-color: #e0c3fc;
+  color: #4b0082;
+}
+
+/* MAIN CONTENT */
+.main-content {
+  padding: 30px;
+  flex: 1;
+  overflow-y: auto;
+  transition: margin-left 0.3s ease;
+}
+
+.header h1 {
+  font-size: 28px;
+  color: #4b0082;
+}
+
+.header p {
+  color: #333;
+  margin-top: 5px;
+}
+
+
+.records-section {
+  margin-top: 25px;
+}
+
+.records-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* MEDICAL RECORD CARD */
+.record-card {
+  background-color: #fff;
+  padding: 20px;
+  border-left: 6px solid #4b0082;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+}
+
+.record-card h3 {
+  color: #4b0082;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.record-card p {
+  font-size: 15px;
+  color: #555;
+}
+
+.record-card .date {
+  font-size: 13px;
+  color: #999;
+  margin-top: 10px;
+  font-style: italic;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: #4b0082;
+  font-size: 24px;
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+
+/* --- RESPONSIVE SIDEBAR & CONTENT --- */
+@media screen and (max-width: 768px) {
+  .sidebar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translateX(-100%);
+    z-index: 1000;
+  }
+
+  .sidebar.active {
+    transform: translateX(0);
+  }
+
+  .sidebar-toggle-btn {
+    display: block;
+  }
+
+  .main-content.shifted {
+    transform: translateX(230px);
+    transition: transform 0.3s ease;
+  }
+}
